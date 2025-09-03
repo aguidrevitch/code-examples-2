@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+</head>
+
+<body>
+    <!-- openssl dgst -sha384 -binary js/defer-previous.js | openssl base64 -A -->
+    <script integrity="sha384-QxhgE5LwEFRVgBPX0k9STZwy4+ooHDid4CdcWz/4aya7pYxAq+G9gAI6TvGYUg43"
+            src="/js/defer-previous.js"></script>
+    <script>
+        const script = document.createElement('script');
+        script.src = '/js/enot.js';
+        script.integrity = 'sha384-A33VbbmKfKtWeoBG6464XffRMq9IVUcr68c/K+eWWqRrtR9fpKrm7sR6wVJsJp5v'; // openssl dgst -sha384 -binary js/enot.js | openssl base64 -A
+        document.body.appendChild(script);
+    </script>
+</body>
+
+</html>

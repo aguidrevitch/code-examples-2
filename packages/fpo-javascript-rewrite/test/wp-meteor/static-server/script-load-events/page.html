@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+</head>
+
+<body>
+    <script>
+            // https://www.biggis-jodlerstuebchen.de/jodlerstuebchen/speisekarte/
+            // https://www.biggis-jodlerstuebchen.de/wp-content/plugins/3d-flipbook-dflip-lite/assets/js/dflip.min.js
+            // e = src, t = callback, i = error callback
+            var getScriptCallbacks = {};
+            var x = function (e, t, i) {
+                var n, o = /*u.*/getScriptCallbacks[e];
+                function a() {
+                    n.removeEventListener("load", s, !1),
+                        n.removeEventListener("readystatechange", s, !1),
+                        n.removeEventListener("complete", s, !1),
+                        n.removeEventListener("error", l, !1),
+                        n.onload = n.onreadystatechange = null,
+                        n = null,
+                        n = null
+                }
+                function s(e, t) {
+                    if (null != n && (t || !n.readyState || /loaded|complete/.test(n.readyState))) {
+                        if (!t) {
+                            for (var r = 0; r < o.length; r++)
+                                o[r] && o[r](),
+                                    o[r] = null;
+                            i = null
+                        }
+                        a()
+                    }
+                }
+                function l() {
+                    i(),
+                        a(),
+                        i = null
+                }
+                if (0 === r("script[src='" + e + "']").length) {
+                    (o = /*u.*/getScriptCallbacks[e] = []).push(t),
+                        n = document.createElement("script");
+                    var h = document.body.getElementsByTagName("script")[0];
+                    n.async = !0,
+                        n.setAttribute("data-cfasync", "false"),
+                        null != h ? (h.parentNode.insertBefore(n, h),
+                            h = null) : document.body.appendChild(n),
+                        n.addEventListener("load", s, !1),
+                        n.addEventListener("readystatechange", s, !1),
+                        n.addEventListener("complete", s, !1),
+                        i && n.addEventListener("error", l, !1),
+                        n.src = e + ("MS" === u.prefix.dom ? "?" + Math.random() : "")
+                } else {
+                    o.push(t)
+                }
+            }
+            x("https://www.biggis-jodlerstuebchen.de/wp-content/plugins/3d-flipbook-dflip-lite/assets/js/dflip.min.js", function () {
+                console.log("loaded")
+            }, function () {
+                console.log("error")
+            });
+    </script>
+</body>
+
+</html>

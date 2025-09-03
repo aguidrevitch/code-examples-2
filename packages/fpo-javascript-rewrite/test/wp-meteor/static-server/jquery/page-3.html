@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="../js/jquery-3.6.0.js"></script>
+    <script>
+        // we need to PREPEND an ASYNC script, so that it becomes first
+        const script = document.createElement("script");
+        script.setAttribute("async", "");
+        script.src = '../js/jquery-migrate-3.4.0.js';
+        document.head.prepend(script);
+    </script>
+    <script>
+        const $firstScript = jQuery(document.scripts[0]);
+    </script>
+    <script>
+        function buttonOnclick () {
+            // const script = document.createElement("script");
+            // script.src = "/js/animations.js";
+            // document.head.appendChild(script);
+            $firstScript.before(jQuery("<script>", {
+                src: "../js/animations.js",
+            }));
+        }
+    </script>
+</head>
+
+<body>
+    <h1></h1>
+    <button id="clickme" onclick="buttonOnclick();">Click me</button>
+</body>
+
+</html>

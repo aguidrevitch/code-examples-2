@@ -1,0 +1,67 @@
+{
+  "name": "@aguidrevitch/fpo-javascript-rewrite",
+  "version": "1.0.42",
+  "description": "Rewrite javascripts",
+  "author": {
+    "name": "Aleksandr Guidrevitch",
+    "email": "aguidrevitch@gmail.com",
+    "url": "https://excitingstartup.com"
+  },
+  "license": "UNLICENSED",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git://github.com/aguidrevitch/fpo-javascript-rewrite.git#master"
+  },
+  "bugs": {
+    "url": "https://github.com/aguidrevitch/fpo-javascript-rewrite/issues"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "lint": "eslint --config .eslintrc.mjs",
+    "fix": "npm run lint -- --fix",
+    "test": "npm run lint && npm run build && PUPPETEER_DISABLE_HEADLESS_WARNING=1 NODE_OPTIONS='--experimental-vm-modules --trace-warnings --no-warnings=ExperimentalWarnings' jest test/*.mjs",
+    "preversion": "npm run lint && npm run build && git diff -s --exit-code",
+    "prepack": "npm run lint"
+  },
+  "main": "src/index.mjs",
+  "files": [
+    "src/**/*.{js,mjs}",
+    "assets/page-speed-optimizer/**/*.{js,map}"
+  ],
+  "keywords": [
+    "critical",
+    "path",
+    "css",
+    "optimization"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@aguidrevitch/fpo-cache-decorator": "workspace:*",
+    "@aguidrevitch/fpo-debug-decorator": "workspace:*",
+    "@aguidrevitch/fpo-url-generator-shortpixel": "workspace:*",
+    "cheerio": "^1.0.0-rc.12",
+    "esbuild": "^0.17",
+    "eslint": "^9",
+    "finalhandler": "^1.2.0",
+    "get-port": "^6.1.2",
+    "jest": "^29.7",
+    "serve-static": "^1.15.0"
+  },
+  "dependencies": {
+    "@aguidrevitch/fpo-inpage-events": "workspace:*",
+    "@aguidrevitch/fpo-inpage-first-interaction": "workspace:*",
+    "@aguidrevitch/fpo-inpage-lazyload": "workspace:*",
+    "puppeteer": "*"
+  },
+  "jest": {
+    "testMatch": [
+      "**/?(*.)+(spec|test).mjs"
+    ],
+    "transform": {}
+  }
+}

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+</head>
+<body>
+    <script>
+        function finalLoaded(l, e) {
+            window.dispatchEvent(new CustomEvent('previous', { detail: window.previous }));
+        }
+    </script>
+    <script>
+        const script = document.createElement('script');
+        script.addEventListener("load", finalLoaded),
+        script.addEventListener("error", finalLoaded),
+        script.src = '/js/defer-previous.js';
+        script.async = true;
+        document.body.appendChild(script);
+    </script>
+</body>
+
+</html>

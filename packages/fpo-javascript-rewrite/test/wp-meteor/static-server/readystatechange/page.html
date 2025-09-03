@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+</head>
+
+<body>
+    <script>
+        window.readyStates = [document.readyState];
+        document.addEventListener("readystatechange", () => {
+            window.readyStates.push(document.readyState);
+            // console.log(d.readyState);
+        });
+        console.warn("here");
+    </script>
+</body>
+
+</html>

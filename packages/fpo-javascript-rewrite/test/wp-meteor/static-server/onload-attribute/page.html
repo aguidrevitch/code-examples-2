@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+</head>
+
+ <!-- "fpo:element-loaded" --> 
+<body
+    onload="window.dispatchEvent(new CustomEvent(&#34;fpo:element-loaded&#34;, { detail: { event: event, target: this } }))" 
+    data-wpmeteor-onload="load(&#34;body&#34;, event.target === document)">
+    <script>
+        {
+            const script = document.createElement("script");
+            script.onload = function (e) { 
+                load("window.func", event.target === this) 
+            };
+            script.src = "/js/window.func.js";
+            document.body.append(script);
+        }
+    </script>
+    <script>
+        {
+            const script = document.createElement("script");
+            script.setAttribute("onload", "load(\"window.func2\", event.target === this)");
+            script.setAttribute("src", "/js/window.func2.js");
+            document.body.append(script);
+        }
+    </script>
+    <script src="/js/slow.js" onerror="load(&#34;slow&#34;, event.target === this)"></script>
+    <script src="/js/fourofour.js" onerror="load(&#34;fourofour&#34;, event.target === this)"></script>
+    <script>
+        const ntxs = document.createElement("script");
+        ntxs.src = "/js/enot.js";
+        ntxs.onload = (sdk)=>{
+            sdk.install(); // will trigger load("enot", true) internally
+        }
+        ;
+        document.head.append(ntxs);
+    </script>
+    <script src="/js/window.func3.js" onload="load(&#34;window.func3&#34;, event.target === this)"></script>
+</body>
+
+</html>

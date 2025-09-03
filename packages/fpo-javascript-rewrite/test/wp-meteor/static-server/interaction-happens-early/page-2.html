@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+</head>
+
+<body>
+    <!-- clicking on the button before page loaded should properly finish the loop -->
+    <a href="#anchor">Click me</button>
+    <img src="/img/slow.jpg"></script>
+    <script type="javascript/blocked" data-wpmeteor-type="text/javascript">
+        const script = document.createElement('script');
+        script.src = '/js/slow.js';
+        document.head.appendChild(script);
+    </script>
+    <a id="anchor"></a>
+    <script type="javascript/blocked" src="/js/slow.js"></script>
+    <script>
+        var loadFiltered = false;
+        window.addEventListener("load", function(a) {
+            if (!loadFiltered) {
+                a.stopImmediatePropagation()
+            }
+            loadFiltered = true
+        });
+    </script>
+</body>
+
+</html>

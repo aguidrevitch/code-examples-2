@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+</head>
+
+<body>
+    <script>
+        const embedded = "document.addEventListener(\"DOMContentLoaded\", () => document.dispatchEvent(new CustomEvent(\"delayed\", { detail: document.createElement.toString() })));";
+        const embedded1 = `const script2 = document.createElement(\"script\");script2.textContent=${JSON.stringify(embedded)};document.body.append(script2)`;
+        const script = document.createElement("script");
+        script.textContent = `const script1 = document.createElement(\"script\");script1.textContent=${JSON.stringify(embedded1)};document.body.append(script1);`;
+        document.body.append(script);
+    </script>
+</body>
+
+</html>

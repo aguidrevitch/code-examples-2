@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+</head>
+
+ <!-- "fpo:element-loaded" --> 
+<body>
+    <script async src="/js/window.func.js"></script>
+    <script>
+        window.addEventListener("load", () => {
+            if (typeof window.func === "function") {
+                window.loaded = true;
+            } else {
+                console.error("Function not loaded");
+            }
+        });
+    </script>
+    <button id="test-button">Test Button</button>
+</body>
+
+</html>

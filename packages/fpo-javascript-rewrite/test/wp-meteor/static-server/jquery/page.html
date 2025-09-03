@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="/js/jquery-3.6.0.js"></script>
+    <script src="/js/jquery-3.6.0.js"></script>
+    <script>
+        let $ = jQuery;
+        $(document).ready(function (_$) {
+            if (jQuery !== _$) {
+                return;
+            }
+            document.dispatchEvent(new CustomEvent("jquery.ready", { detail: 1 }));
+        })
+        $(function (_$) {
+            if (jQuery !== _$) {
+                return;
+            }
+            document.dispatchEvent(new CustomEvent("jquery.ready", { detail: 2 }));
+        });
+        $().ready(function (_$) {
+            if ($ !== _$) {
+                return;
+            }
+            document.dispatchEvent(new CustomEvent("jquery.ready", { detail: 3 }));
+        });
+        jQuery(document).ready(function (_$) {
+            if (jQuery !== _$) {
+                return;
+            }
+            document.dispatchEvent(new CustomEvent("jquery.ready", { detail: 4 }));
+        })
+        jQuery(function (_$) {
+            if (jQuery !== _$) {
+                return;
+            }
+            document.dispatchEvent(new CustomEvent("jquery.ready", { detail: 5 }));
+        });
+        jQuery().ready(function (_$) {
+            if (jQuery !== _$) {
+                return;
+            }
+            document.dispatchEvent(new CustomEvent("jquery.ready", { detail: 6 }));
+        });
+    </script>
+    <script src="/js/slow.js"></script>
+    <script>
+        document.dispatchEvent(new CustomEvent("jquery.ready", { detail: 0 }));
+    </script>
+</head>
+
+<body>
+    <h1></h1>
+    <script src="/js/animations.js"></script>
+</body>
+
+</html>

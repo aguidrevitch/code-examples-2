@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+</head>
+<body>
+    <script>
+        function finalLoaded(l, e) {
+            window.dispatchEvent(new Event('finalLoaded'));
+        }
+        onloadInfusionRecaptchaCallback = function() {
+            window.dispatchEvent(new Event('loadInfusionRecaptcha'));
+        };
+    </script>
+    <script>
+        const script = document.createElement('script');
+        script.addEventListener("load", finalLoaded),
+        script.addEventListener("error", finalLoaded),
+        script.src = 'https://www.google.com/recaptcha/api.js?onload=onloadInfusionRecaptchaCallback&render=explicit';
+        script.async = true;
+        script.defer = true;
+        document.body.appendChild(script);
+    </script>
+</body>
+
+</html>

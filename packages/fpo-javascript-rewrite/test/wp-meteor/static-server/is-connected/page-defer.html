@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+</head>
+
+<body>
+    <script>
+        onloadInfusionRecaptchaCallback = function() {
+            window.dispatchEvent(new Event('loadInfusionRecaptcha'));
+        };
+    </script>
+    <script>
+        const div = document.querySelector('div#recaptcha');
+        document.body.removeChild(div);
+    </script>
+    <div id="recaptcha">
+        <script src="https://www.google.com/recaptcha/api.js?onload=onloadInfusionRecaptchaCallback&render=explicit" defer="defer"></script>
+    </div>
+
+</body>
+
+</html>

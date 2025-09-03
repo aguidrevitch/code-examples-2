@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+        const H = function(e) {
+            const t = e.getAttribute("src");
+            if (!t)
+                return "";
+            const i = document.createElement("a");
+            return i.href = t,
+            i.href
+        }
+        function cr(e) {
+            return;
+        }
+        const i = document.createElement;
+        document.createElement = function() {
+            const e = Array.prototype.slice.call(arguments);
+            if ("script" !== e[0].toLowerCase())
+                return i.apply(document, e);
+            const t = i.apply(document, e)
+                , r = t.setAttribute.bind(t);
+            return Object.defineProperties(t, {
+                src: {
+                    get: () => H(t),
+                    set(e) {
+                        r("src", e);
+                        const i = cr(t);
+                        i && $i(t, i)
+                    }
+                }
+            }),
+            t.setAttribute = function(e, i) {
+                "type" === e || "src" === e ? t[e] = i : HTMLScriptElement.prototype.setAttribute.call(t, e, i)
+            }
+            ,
+            t
+        }
+    </script>
+</head>
+
+<body>
+    <h1></h1>
+    <script>
+        window.addEventListener("previous", function(event) {
+            window.previous = event.detail;
+        });
+    </script>
+    <script src="../js/jquery-3.6.0.js"></script>
+    <script>
+        jQuery('body').append(jQuery("<script>", {
+            src: "/interception/js/defer.js"
+        }));
+    </script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+jQuery('h1').html('jQuery ready');

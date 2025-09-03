@@ -1,0 +1,2 @@
+window.dispatchEvent(new CustomEvent('current-script-attribute', { detail: document.currentScript.getAttribute('src') }));
+window.dispatchEvent(new CustomEvent('current-script-property', { detail: document.currentScript.src }));

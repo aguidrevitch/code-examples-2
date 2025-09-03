@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+</head>
+
+<body>
+    <script>
+        document.addEventListener("shadow.ready", () => console.log("got shadow"));
+        const shadow = document.querySelector("heyflow-wrapper");
+        shadow.attachShadow({ mode: "open" });
+        const el = document.createElement("script");
+        el.innerHTML = "document.dispatchEvent(new CustomEvent(\"shadow.ready\"));";
+        shadow.shadowRoot.appendChild(el);
+    </script>
+    <script src="/js/slow.js"></script>
+    <script>
+        // actually need a slow script to allow document.createElement to capture our event dispatcher
+    </script>
+    <div class="elementor-widget-container">
+        <heyflow-wrapper flow-id="pca-requests" dynamic-height scroll-up-on-navigation style-config='{"width": "100%"}'></heyflow-wrapper>
+    </div>
+</body>
+
+</html>

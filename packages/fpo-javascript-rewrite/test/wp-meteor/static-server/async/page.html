@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+</head>
+
+<body>
+    <script>
+        onloadInfusionRecaptchaCallback = function() {
+            window.dispatchEvent(new Event('loadInfusionRecaptcha'));
+        };
+    </script>
+    <script src="https://www.google.com/recaptcha/api.js?onload=onloadInfusionRecaptchaCallback&render=explicit" async="async" defer="defer"></script>
+</body>
+
+</html>

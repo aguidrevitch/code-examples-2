@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+
+<body>
+    <h1></h1>
+    <script>
+        const c = Symbol("c");
+        Object.defineProperties(window, {
+            "b": {
+                value: 1,
+                writable: false
+            },
+            [c]: {
+                value: 2,
+                writable: false
+            }
+        });
+    </script>
+</body>
+</html>
